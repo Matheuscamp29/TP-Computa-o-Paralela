@@ -1,0 +1,16 @@
+# Base de dados: grande demais para o git. Baixar o HIGGS.csv.gz e gerar o higgs.csv com preparar.py
+HIGGS.csv.gz
+higgs.csv
+*.csv
+
+# Binarios compilados
+K_means_seq
+K_means_omp
+K_means_cuda
+*.exe
+*.o
+*.out
+
+# Arquivos de sistema e de ferramentas
+.DS_Store
+.claude/
