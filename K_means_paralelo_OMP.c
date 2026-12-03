@@ -1,22 +1,29 @@
 /*
  * K-means paralelo com OpenMP (CPU multicore)
  * ---------------------------------------------------------------------
- * TEMPOS DE EXECUCAO
- * Maquina de teste: <preencher: processador, nucleos, memoria, SO, compilador>
+ * TEMPOS DE EXECUCAO (media de 3 execucoes)
+ * Maquina de teste: PC do Matheus - <preencher: processador, memoria, SO, versao do gcc>
+ *                   (CPU com 20 threads logicas)
  * Dataset: HIGGS (UCI) - primeiras 2.000.000 linhas, sem a coluna de classe
  * N=2000000  D=28  K=32  max_iter=20 (20 iteracoes executadas)
  * SSE final de referencia: 2.391578e+07 (igual ao da versao sequencial)
  *
- *   Versao                  Tempo (s)   Speedup vs sequencial
- *   Sequencial              ______      1.00
- *   OpenMP  1 thread        ______      ____
- *   OpenMP  2 threads       ______      ____
- *   OpenMP  4 threads       ______      ____
- *   OpenMP  8 threads       ______      ____
- *   OpenMP 16 threads       ______      ____
- *   OpenMP 32 threads       ______      ____
+ *   Versao                  Tempo (s)   Speedup   Eficiencia
+ *   Sequencial              10.1738     1.00      -
+ *   OpenMP  1 thread        10.4204     0.98      97.6%
+ *   OpenMP  2 threads        5.1557     1.97      98.7%
+ *   OpenMP  4 threads        2.8231     3.60      90.1%
+ *   OpenMP  8 threads        2.0572     4.95      61.8%
+ *   OpenMP 16 threads        1.4781     6.88      43.0%
+ *   OpenMP 32 threads (*)    1.4038     7.25      36.2%
  *
- *   (speedup = tempo sequencial / tempo paralelo, medidos na mesma maquina)
+ *   (*) executado com 20 threads, o maximo de threads logicas da CPU
+ *   (speedup = tempo sequencial / tempo paralelo, medidos na mesma maquina;
+ *    eficiencia = speedup / numero de threads)
+ *
+ *   Para comparacao, a versao CUDA (K_means_paralelo_cuda.cu) foi medida em
+ *   outra maquina (Google Colab, GPU Tesla T4): sequencial no CPU do Colab
+ *   29.767 s, CUDA 0.669 s, speedup 44.5x.
  *
  * Compilacao: gcc -O3 -fopenmp -o K_means_omp K_means_paralelo_OMP.c -lm
  * Execucao  : ./K_means_omp higgs.csv 32 20 8        (8 threads)

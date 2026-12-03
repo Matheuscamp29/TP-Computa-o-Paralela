@@ -61,15 +61,17 @@ INTEGRANTES
   Medicao automatica (Linux/macOS/Git Bash): bash medir_omp.sh higgs.csv 32 20
 
 5. TEMPOS DE EXECUCAO (N=2.000.000, D=28, K=32, 20 iteracoes)
-  Maquina de teste CPU: <PREENCHER: CPU, nucleos fisicos/logicos, RAM, SO, gcc>
+  Maquina de teste CPU: PC do Matheus, CPU com 20 threads logicas, media de 3 execucoes
+                        <PREENCHER: modelo do processador, RAM, SO, versao do gcc>
     Versao              Tempo (s)   Speedup   Eficiencia
-    Sequencial          ______      1,00      -
-    OpenMP  1 thread    ______      ____      ____
-    OpenMP  2 threads   ______      ____      ____
-    OpenMP  4 threads   ______      ____      ____
-    OpenMP  8 threads   ______      ____      ____
-    OpenMP 16 threads   ______      ____      ____
-    OpenMP 32 threads   ______      ____      ____
+    Sequencial          10,1738     1,00      -
+    OpenMP  1 thread    10,4204     0,98      97,6%
+    OpenMP  2 threads    5,1557     1,97      98,7%
+    OpenMP  4 threads    2,8231     3,60      90,1%
+    OpenMP  8 threads    2,0572     4,95      61,8%
+    OpenMP 16 threads    1,4781     6,88      43,0%
+    OpenMP 32 threads*   1,4038     7,25      36,2%
+    * executado com 20 threads (maximo de threads logicas da CPU)
   Maquina de teste GPU: Google Colab, NVIDIA Tesla T4 (sm_75)
     Sequencial (CPU do Colab)   29,767 s    1,00
     CUDA                         0,669 s   44,5x
